@@ -1,0 +1,13 @@
+<div class="calc">
+  <output class="pantalla" aria-live="polite">{{ pantalla() }}</output>
+  <button class="borrar" (click)="borrar()">C</button>
+  @for (t of teclas; track t) {
+    @if (esOperador(t)) {
+      <button class="op" (click)="operar(t)">{{ t }}</button>
+    } @else if (t === '=') {
+      <button class="op" (click)="igual()">=</button>
+    } @else {
+      <button (click)="digito(t)">{{ t }}</button>
+    }
+  }
+</div>
